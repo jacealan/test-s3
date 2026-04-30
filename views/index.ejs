@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>S3 Compatible Storage Test</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>S3 Compatible Storage Test</h1>
+    <p class="info">Endpoint: <%= endpoint %> | Bucket: <%= bucket %></p>
+
+    <% if (locals.error) { %>
+      <div class="error"><%= locals.error %></div>
+    <% } %>
+
+    <div class="upload-box">
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+
+    <h2>Files</h2>
+    <% if (files.length === 0) { %>
+      <p class="empty">No files found.</p>
+    <% } else { %>
+      <table>
+        <tr>
+          <th>File Name</th>
+          <th>Size</th>
+          <th>Modified</th>
+          <th>Actions</th>
+        </tr>
+        <% files.forEach(file => { %>
+        <tr>
+          <td><a href="<%= file.url %>" target="_blank"><%= file.key %></a></td>
+          <td><%= (file.size / 1024).toFixed(2) %> KB</td>
+          <td><%= file.modified %></td>
+          <td>
+            <a href="/view/<%= encodeURIComponent(file.rawKey) %>" class="btn">View</a>
+            <form action="/delete/<%= encodeURIComponent(file.rawKey) %>" method="post" style="display:inline">
+              <button type="submit" class="btn danger" onclick="return confirm('Delete this file?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>

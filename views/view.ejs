@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>View: <%= key %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back">← Back</a>
+    <h1><%= key %></h1>
+    <p><a href="<%= url %>" target="_blank" class="btn">Open Direct Link</a></p>
+    <div class="content">
+      <% if (contentType && contentType.startsWith('text/')) { %>
+        <pre><%= content %></pre>
+      <% } else { %>
+        <p>Binary file - <a href="<%= url %>" target="_blank">download here</a></p>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
